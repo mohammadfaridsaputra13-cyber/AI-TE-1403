@@ -4,6 +4,7 @@ Tugas mata kuliah Kecerdasan Buatan
 **Role**
 - Manager : Mohammad Farid Saputra (101022300313)
 - Dev1 : Muhammad Mufti Taqwa (101022330239)
+- Dev2 : Adryan Syarif (101022330307)
 
 **Smart Parking Berbasis Edge AI**
 
@@ -11,6 +12,7 @@ Mata kuliah: Artificial Intelligence dan Edge AI — S1 Teknik Elektro
 Anggota kelompok: 
 - Mohammad Farid Saputra (101022300313)
 - Muhammad Mufti Taqwa (101022330239)
+- Adryan Syarif (101022330307)
   
 **Deskripsi proyek**
 
