@@ -5,23 +5,23 @@ Tugas mata kuliah Kecerdasan Buatan
 - Manager : Mohammad Farid Saputra (101022300313)
 - Dev1 : Muhammad Mufti Taqwa (101022330239)
 
-Smart Parking Berbasis Edge AI
+**Smart Parking Berbasis Edge AI**
 Mata kuliah: Artificial Intelligence dan Edge AI — S1 Teknik Elektro
 Anggota kelompok: 
 - Mohammad Farid Saputra (101022300313)
 - Muhammad Mufti Taqwa (101022330239)
   
-Deskripsi proyek
+**Deskripsi proyek**
 Smart Parking merupakan sistem parkir cerdas yang memanfaatkan Machine Learning dan Embedded System untuk memprediksi kepadatan area parkir serta mendeteksi ketersediaan slot parkir. Proyek ini membandingkan k-Nearest Neighbor (k-NN), Decision Tree (DT), dan Random Forest (RF) berdasarkan performa klasifikasi dan efisiensi komputasi dalam penerapan Edge AI.
 Pengujian dimulai dari komparasi algoritma dan kajian Edge AI menggunakan Google Colab, kemudian dilanjutkan dengan implementasi Decision Tree pada prototipe ESP32. Model perangkat dilatih menggunakan data sensor lokal karena fitur dan targetnya berbeda dari dataset prediksi kepadatan area parkir.
 
-Tujuan
+**Tujuan**
 1. Membandingkan performa klasifikasi tiga algoritma pada dataset publik.
 2. Menganalisis latensi inferensi, ukuran model, dan kelayakan Edge AI.
 3. Mengetahui pengaruh jumlah fitur dan data latih terhadap performa dan efisiensi model.
 4. Mengimplementasikan serta menguji deteksi okupansi slot parkir pada ESP32.
 
-Dataset
+**Dataset**
 - Parking Birmingham — UCI Machine Learning Repository
 - DOI: 10.24432/C51K5Z
 - Jumlah data sumber: 35.717 baris mentah.
@@ -30,7 +30,7 @@ Dataset
 - Target: kelas 0 (normal) atau 1 (hampir penuh), berdasarkan ambang okupansi 85% pada pembacaan berikutnya dalam 15–45 menit pada hari yang sama.
 - Dataset prototipe berasal dari pengukuran sensor ultrasonik dan inframerah, dengan label kondisi kosong atau terisi yang ditentukan secara manual.
   
-Pemilihan algoritma dan jurnal pendukung
+**Pemilihan algoritma dan jurnal pendukung**
 1. k-Nearest Neighbor (k-NN)
 Alasan algoritma dipilih: k-NN mewakili metode berbasis jarak. Implementasinya sederhana tetapi harus menyimpan data latih dan menghitung jarak saat prediksi, sehingga menarik untuk membandingkan akurasi, latensi, dan ukuran model dalam konteks Edge AI.
 
