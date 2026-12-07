@@ -60,9 +60,10 @@ Batasan interpretasi dan tambahan audit
 - Ranking, latensi dan ukuran model berlaku pada maksimal 6.000 pasangan, jumlah data latih aktual, konfigurasi model dan runtime. Tidak otomatis mewakili dataset penuh. Uji skala k-NN memakai subset latih bersarang, k tetap dan test tetap; hasilnya deskriptif, tidak dipakai memilih model.
 - Audit sampling (audit_sampling.csv), interval F1 (bootstrap_f1.csv, bootstrap_delta_f1.csv bila replikasi mencukupi), dan skala k-NN (skala_knn.csv) disimpan saat runtime. Jumlah hari dan support kelas minoritas dilaporkan. Bootstrap menganggap hari sebagai blok dan tidak mencakup variasi training atau korelasi lintas hari.
 - Ekspor C++ mempertahankan urutan argumen jarak dan IR pada sketch. Keluaran gagal sensor tercatat sebagai prediksi -1 dengan latensi kosong. Latensi 0 µs dapat berasal dari resolusi timer. Pengujian fisik tetap diperlukan.
+  
 Cara menjalankan
 1. Runtime → Run all.
 2. Rakit ESP32 sesuai rancangan dan jalankan CollectParking/CollectParking.ino untuk mengambil CSV sensor.
-3. Pada notebook yang sama, lanjutkan Bagian 11. Ubah JALANKAN_HARDWARE menjadi True, unggah CSV sensor, lalu simpan model.h ke folder SmartParkingDemo/.
+3. Ubah JALANKAN_HARDWARE menjadi True, unggah CSV sensor, lalu simpan model.h ke folder SmartParkingDemo/.
 4. Upload SmartParkingDemo/SmartParkingDemo.ino ke ESP32 dan uji slot kosong/terisi. Isi hardware_test.csv dan aktifkan EVALUASI_HARDWARE untuk menghitung hasil aktual.
 Hasil eksperimen aktual ditambahkan setelah program dijalankan. Kode dan laporan yang dibantu AI perlu diperiksa, diuji, dan dicantumkan penggunaannya sesuai kebijakan mata kuliah.
