@@ -36,28 +36,34 @@ Pengujian dimulai dari komparasi algoritma dan kajian Edge AI menggunakan Google
 1. k-Nearest Neighbor (k-NN)
 Alasan algoritma dipilih: k-NN mewakili metode berbasis jarak. Implementasinya sederhana tetapi harus menyimpan data latih dan menghitung jarak saat prediksi, sehingga menarik untuk membandingkan akurasi, latensi, dan ukuran model dalam konteks Edge AI.
 
-Jurnal 1: Multisource Data Integration and Comparative Analysis of Machine Learning Models for On-Street Parking Prediction — Sustainability (2022).
+Jurnal 1: Multisource Data Integration and Comparative Analysis of Machine Learning Models for On-Street Parking Prediction — Sustainability (2022). https://www.mdpi.com/2071-1050/14/12/7317
+
 Penelitian ini menggabungkan data okupansi parkir, lalu lintas, cuaca, dan pejalan kaki untuk memprediksi ketersediaan parkir di tepi jalan. KNN dibandingkan dengan beberapa model lain, termasuk Decision Tree, Random Forest, dan Gradient Boosting. Hasil pengujian menunjukkan bahwa penggabungan beberapa sumber data dapat meningkatkan performa prediksi; Gradient Boosting memberikan hasil terbaik pada pengujian data gabungan yang dilaporkan.
 
-Jurnal 2: A Review of Research on Urban Parking Prediction — Journal of Traffic and Transportation Engineering (English Edition) (2024).
+Jurnal 2: A Review of Research on Urban Parking Prediction — Journal of Traffic and Transportation Engineering (English Edition) (2024). https://www.sciencedirect.com/science/article/pii/S2095756424000710?via%3Dihub
+
 Artikel tinjauan ini membahas perkembangan penelitian prediksi parkir perkotaan, termasuk penggabungan sumber data, pemilihan fitur, Machine Learning, Deep Learning, dan metode ensemble. Artikel tersebut juga merangkum penelitian yang menunjukkan bahwa KNN dapat mengungguli Multilayer Perceptron pada kondisi pengujian tertentu. Kajian ini menunjukkan bahwa kompleksitas model yang lebih tinggi tidak selalu menghasilkan prediksi yang lebih baik.
 
 2. Decision Tree (DT)
 Alasan algoritma dipilih: DT mewakili model berbasis aturan, mudah diinterpretasikan dan dikonversi menjadi C++. Karena itu DT dipilih sebagai kandidat implementasi prototipe ESP32. Kelayakan aktual harus diuji pada perangkat.
 
-Jurnal 3: A Comparative Analysis of Machine/Deep Learning Models for Parking Space Availability Prediction — Sensors (2020).
+Jurnal 3: A Comparative Analysis of Machine/Deep Learning Models for Parking Space Availability Prediction — Sensors (2020). https://www.mdpi.com/1424-8220/20/1/322
+
 Penelitian ini membandingkan KNN, Decision Tree, Random Forest, Multilayer Perceptron, dan Voting Classifier untuk memprediksi ketersediaan tempat parkir. Hasil eksperimen menunjukkan bahwa Decision Tree, Random Forest, dan KNN dapat menghasilkan akurasi lebih tinggi daripada Multilayer Perceptron pada dataset yang diuji. Temuan tersebut memperlihatkan potensi metode Machine Learning yang relatif sederhana dalam sistem prediksi parkir.
 
-Jurnal 4: Performance Evaluation of Machine Learning and Neural Network-Based Algorithms for Predicting Segment Availability in AIoT-Based Smart Parking — Network (2022).
+Jurnal 4: Performance Evaluation of Machine Learning and Neural Network-Based Algorithms for Predicting Segment Availability in AIoT-Based Smart Parking — Network (2022). https://www.mdpi.com/2673-8732/2/2/15
+
 Penelitian ini mengevaluasi algoritma Machine Learning, jaringan saraf, dan ensemble untuk memprediksi ketersediaan segmen parkir berdasarkan data San Francisco. Evaluasi mencakup skor validasi, kebutuhan komputasi, serta waktu pelatihan dan pengujian. Decision Tree memberikan waktu eksekusi lebih singkat dengan selisih akurasi kurang dari satu poin persentase dibanding ensemble terbaik, sehingga digunakan dalam simulasi sistem rekomendasi parkir.
 
 3. Random Forest (RF)
 Alasan algoritma dipilih: RF mewakili pendekatan ensemble yang dapat meningkatkan stabilitas dan performa prediksi. Dibandingkan DT tunggal, RF perlu menyimpan banyak pohon, sehingga komparasi dapat menguji apakah peningkatan performa sebanding dengan biaya komputasi.
 
-Jurnal 5: Machine Learning-Based Prediction of Parking Space Availability in IoT-Enabled Smart Parking Management Systems — Journal of Advanced Transportation (2024).
+Jurnal 5: Machine Learning-Based Prediction of Parking Space Availability in IoT-Enabled Smart Parking Management Systems — Journal of Advanced Transportation (2024). https://onlinelibrary.wiley.com/doi/10.1155/2024/8474973
+
 Penelitian ini membandingkan sejumlah model Machine Learning untuk memprediksi ketersediaan parkir dalam sistem berbasis IoT menggunakan data Birmingham. Random Forest diusulkan sebagai model prediksi berdasarkan hasil perbandingan yang dilaporkan. Penelitian membahas potensi peningkatan ketepatan informasi parkir dan efisiensi pengelolaan fasilitas melalui prediksi berbasis data.
 
-Jurnal 6: Value of Incorporating Geospatial Information into the Prediction of On-Street Parking Occupancy – A Case Study — Geo-spatial Information Science (publikasi online 2021).
+Jurnal 6: Value of Incorporating Geospatial Information into the Prediction of On-Street Parking Occupancy – A Case Study — Geo-spatial Information Science (publikasi online 2021). https://www.tandfonline.com/doi/full/10.1080/10095020.2021.1937337
+
 Penelitian ini menggunakan data parkir di San Francisco untuk menilai pengaruh informasi geospasial, seperti jaringan jalan, penggunaan lahan, dan titik lokasi aktivitas (POI), terhadap prediksi okupansi parkir. Random Forest dibandingkan dengan jaringan saraf feedforward. Hasil penelitian menunjukkan bahwa penambahan informasi geospasial dapat meningkatkan performa prediksi, dengan manfaat yang lebih besar pada Random Forest dalam eksperimen tersebut.
 
 Keenam artikel mendukung relevansi metode pada domain parkir, bukan bukti kinerja alat ESP32 yang dirancang. Peringkat model ditentukan berdasarkan eksperimen sendiri.
