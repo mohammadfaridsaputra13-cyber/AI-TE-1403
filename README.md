@@ -6,12 +6,14 @@ Tugas mata kuliah Kecerdasan Buatan
 - Dev1 : Muhammad Mufti Taqwa (101022330239)
 
 **Smart Parking Berbasis Edge AI**
+
 Mata kuliah: Artificial Intelligence dan Edge AI — S1 Teknik Elektro
 Anggota kelompok: 
 - Mohammad Farid Saputra (101022300313)
 - Muhammad Mufti Taqwa (101022330239)
   
 **Deskripsi proyek**
+
 Smart Parking merupakan sistem parkir cerdas yang memanfaatkan Machine Learning dan Embedded System untuk memprediksi kepadatan area parkir serta mendeteksi ketersediaan slot parkir. Proyek ini membandingkan k-Nearest Neighbor (k-NN), Decision Tree (DT), dan Random Forest (RF) berdasarkan performa klasifikasi dan efisiensi komputasi dalam penerapan Edge AI.
 Pengujian dimulai dari komparasi algoritma dan kajian Edge AI menggunakan Google Colab, kemudian dilanjutkan dengan implementasi Decision Tree pada prototipe ESP32. Model perangkat dilatih menggunakan data sensor lokal karena fitur dan targetnya berbeda dari dataset prediksi kepadatan area parkir.
 
