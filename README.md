@@ -12,48 +12,54 @@ Anggota kelompok:
 - Muhammad Mufti Taqwa (101022330239)
   
 Deskripsi proyek
-Proyek bertema Smart City ini membandingkan k-Nearest Neighbor (k-NN), Decision Tree (DT), dan Random Forest (RF) berdasarkan performa klasifikasi serta efisiensi komputasi untuk kajian Edge AI.
+Smart Parking merupakan sistem parkir cerdas yang memanfaatkan Machine Learning dan Embedded System untuk memprediksi kepadatan area parkir serta mendeteksi ketersediaan slot parkir. Proyek ini membandingkan k-Nearest Neighbor (k-NN), Decision Tree (DT), dan Random Forest (RF) berdasarkan performa klasifikasi dan efisiensi komputasi dalam penerapan Edge AI.
+Pengujian dimulai dari komparasi algoritma dan kajian Edge AI menggunakan Google Colab, kemudian dilanjutkan dengan implementasi Decision Tree pada prototipe ESP32. Model perangkat dilatih menggunakan data sensor lokal karena fitur dan targetnya berbeda dari dataset prediksi kepadatan area parkir.
 
-Penelitian mengikuti satu rangkaian: komparasi algoritma dan kajian Edge AI terlebih dahulu, kemudian implementasi dan pengujian ESP32. Dataset publik Parking Birmingham digunakan untuk memprediksi kepadatan area parkir pada pembacaan berikutnya (15–45 menit, hari yang sama; ambang 85%). Untuk demonstrasi fisik, Decision Tree dilatih ulang menggunakan data sensor lokal untuk mendeteksi slot kosong/terisi. Fitur dan target berbeda, sehingga model Birmingham tidak langsung dipasang ke ESP32.
+Tujuan
+1. Membandingkan performa klasifikasi tiga algoritma pada dataset publik.
+2. Menganalisis latensi inferensi, ukuran model, dan kelayakan Edge AI.
+3. Mengetahui pengaruh jumlah fitur dan data latih terhadap performa dan efisiensi model.
+4. Mengimplementasikan serta menguji deteksi okupansi slot parkir pada ESP32.
 
 Dataset
 - Parking Birmingham — UCI Machine Learning Repository
 - DOI: 10.24432/C51K5Z
-- Data mentah sumber: 35.717 baris. Data penelitian: maksimal 6.000 pasangan valid setelah cleaning dan pembentukan target, sampling proporsional per hari dan area (seed 42) tanpa menggunakan label. File subset parking_birmingham_<jumlah aktual>.csv (misalnya parking_birmingham_6000.csv) dibuat saat notebook dijalankan. Fitur hasil pengolahan: kapasitas, rasio okupansi saat ini, jam, dan hari dalam minggu. Ambang 85% merupakan keputusan desain.
-- Dataset hardware: pengukuran mandiri dengan fitur jarak ultrasonik dan status IR, serta label kondisi slot yang ditentukan secara manual.
+- Jumlah data sumber: 35.717 baris mentah.
+- Jumlah data penelitian: maksimal 6.000 pasangan valid, dipilih secara proporsional per hari dan area setelah cleaning dan pembentukan target (seed 42).
+- Fitur: capacity, occupancy_ratio, hour, weekday.
+- Target: kelas 0 (normal) atau 1 (hampir penuh), berdasarkan ambang okupansi 85% pada pembacaan berikutnya dalam 15–45 menit pada hari yang sama.
+- Dataset prototipe berasal dari pengukuran sensor ultrasonik dan inframerah, dengan label kondisi kosong atau terisi yang ditentukan secara manual.
+  
 Pemilihan algoritma dan jurnal pendukung
 1. k-Nearest Neighbor (k-NN)
-Jurnal 1: Multisource Data Integration and Comparative Analysis of Machine Learning Models for On-Street Parking Prediction — Sustainability (2022).
+Alasan algoritma dipilih: k-NN mewakili metode berbasis jarak. Implementasinya sederhana tetapi harus menyimpan data latih dan menghitung jarak saat prediksi, sehingga menarik untuk membandingkan akurasi, latensi, dan ukuran model dalam konteks Edge AI.
 
-Alasan jurnal dipilih: Penelitian membahas prediksi parkir berdasarkan penggabungan data okupansi, lalu lintas, cuaca, dan pejalan kaki serta membandingkan model Machine Learning termasuk k-NN. Relevan untuk membandingkan algoritma pada data parkir historis.
+Jurnal 1: Multisource Data Integration and Comparative Analysis of Machine Learning Models for On-Street Parking Prediction — Sustainability (2022).
+Penelitian ini menggabungkan data okupansi parkir, lalu lintas, cuaca, dan pejalan kaki untuk memprediksi ketersediaan parkir di tepi jalan. KNN dibandingkan dengan beberapa model lain, termasuk Decision Tree, Random Forest, dan Gradient Boosting. Hasil pengujian menunjukkan bahwa penggabungan beberapa sumber data dapat meningkatkan performa prediksi; Gradient Boosting memberikan hasil terbaik pada pengujian data gabungan yang dilaporkan.
 
 Jurnal 2: A Review of Research on Urban Parking Prediction — Journal of Traffic and Transportation Engineering (English Edition) (2024).
+Artikel tinjauan ini membahas perkembangan penelitian prediksi parkir perkotaan, termasuk penggabungan sumber data, pemilihan fitur, Machine Learning, Deep Learning, dan metode ensemble. Artikel tersebut juga merangkum penelitian yang menunjukkan bahwa KNN dapat mengungguli Multilayer Perceptron pada kondisi pengujian tertentu. Kajian ini menunjukkan bahwa kompleksitas model yang lebih tinggi tidak selalu menghasilkan prediksi yang lebih baik.
 
-Alasan jurnal dipilih: Artikel tinjauan merangkum metode prediksi parkir dan melaporkan bahwa k-NN dalam sejumlah penelitian dapat bersaing dengan metode yang lebih kompleks seperti multilayer perceptron. Memberikan dasar literatur yang lebih luas untuk memakai model sederhana.
-
-Alasan algoritma dipilih: k-NN mewakili metode berbasis jarak. Implementasinya sederhana tetapi harus menyimpan data latih dan menghitung jarak saat prediksi, sehingga menarik untuk membandingkan akurasi, latensi, dan ukuran model dalam konteks Edge AI.
 2. Decision Tree (DT)
-Jurnal 3: A Comparative Analysis of Machine/Deep Learning Models for Parking Space Availability Prediction — Sensors (2020).
+Alasan algoritma dipilih: DT mewakili model berbasis aturan, mudah diinterpretasikan dan dikonversi menjadi C++. Karena itu DT dipilih sebagai kandidat implementasi prototipe ESP32. Kelayakan aktual harus diuji pada perangkat.
 
-Alasan jurnal dipilih: Penelitian membandingkan metode prediksi ketersediaan parkir dan menemukan algoritma sederhana, termasuk DT, RF, dan k-NN, dapat mengungguli multilayer perceptron dalam eksperimennya. Relevan untuk pemilihan model ringan.
+Jurnal 3: A Comparative Analysis of Machine/Deep Learning Models for Parking Space Availability Prediction — Sensors (2020).
+Penelitian ini membandingkan KNN, Decision Tree, Random Forest, Multilayer Perceptron, dan Voting Classifier untuk memprediksi ketersediaan tempat parkir. Hasil eksperimen menunjukkan bahwa Decision Tree, Random Forest, dan KNN dapat menghasilkan akurasi lebih tinggi daripada Multilayer Perceptron pada dataset yang diuji. Temuan tersebut memperlihatkan potensi metode Machine Learning yang relatif sederhana dalam sistem prediksi parkir.
 
 Jurnal 4: Performance Evaluation of Machine Learning and Neural Network-Based Algorithms for Predicting Segment Availability in AIoT-Based Smart Parking — Network (2022).
+Penelitian ini mengevaluasi algoritma Machine Learning, jaringan saraf, dan ensemble untuk memprediksi ketersediaan segmen parkir berdasarkan data San Francisco. Evaluasi mencakup skor validasi, kebutuhan komputasi, serta waktu pelatihan dan pengujian. Decision Tree memberikan waktu eksekusi lebih singkat dengan selisih akurasi kurang dari satu poin persentase dibanding ensemble terbaik, sehingga digunakan dalam simulasi sistem rekomendasi parkir.
 
-Alasan jurnal dipilih: Penelitian menunjukkan DT memiliki waktu eksekusi lebih cepat dibandingkan algoritma ensemble, sementara akurasinya kurang dari satu poin persentase di bawah ensemble terbaik pada eksperimen tersebut. Mendukung analisis trade-off akurasi dan waktu eksekusi.
-
-Alasan algoritma dipilih: DT mewakili model berbasis aturan, mudah diinterpretasikan dan dikonversi menjadi C++. Karena itu DT dipilih sebagai kandidat implementasi prototipe ESP32. Kelayakan aktual harus diuji pada perangkat.
 3. Random Forest (RF)
-Jurnal 5: Machine Learning-Based Prediction of Parking Space Availability in IoT-Enabled Smart Parking Management Systems — Journal of Advanced Transportation (2024).
-
-Alasan jurnal dipilih: Penelitian menggunakan data parkir Birmingham dan menunjukkan RF unggul pada eksperimen prediksi okupansi yang dilaporkan. Relevan langsung dengan dataset dan topik proyek, meskipun horizon serta prosedur evaluasinya berbeda.
-
-Jurnal 6: Value of Incorporating Geospatial Information into the Prediction of On-Street Parking Occupancy – A Case Study — Geo-spatial Information Science (publikasi online 2021).
-
-Alasan jurnal dipilih: Penelitian menerapkan RF untuk menguji kontribusi informasi geospasial pada prediksi okupansi parkir. Mendukung penggunaan model berbasis ensemble untuk mempelajari hubungan antara beberapa fitur.
-
 Alasan algoritma dipilih: RF mewakili pendekatan ensemble yang dapat meningkatkan stabilitas dan performa prediksi. Dibandingkan DT tunggal, RF perlu menyimpan banyak pohon, sehingga komparasi dapat menguji apakah peningkatan performa sebanding dengan biaya komputasi.
 
+Jurnal 5: Machine Learning-Based Prediction of Parking Space Availability in IoT-Enabled Smart Parking Management Systems — Journal of Advanced Transportation (2024).
+Penelitian ini membandingkan sejumlah model Machine Learning untuk memprediksi ketersediaan parkir dalam sistem berbasis IoT menggunakan data Birmingham. Random Forest diusulkan sebagai model prediksi berdasarkan hasil perbandingan yang dilaporkan. Penelitian membahas potensi peningkatan ketepatan informasi parkir dan efisiensi pengelolaan fasilitas melalui prediksi berbasis data.
+
+Jurnal 6: Value of Incorporating Geospatial Information into the Prediction of On-Street Parking Occupancy – A Case Study — Geo-spatial Information Science (publikasi online 2021).
+Penelitian ini menggunakan data parkir di San Francisco untuk menilai pengaruh informasi geospasial, seperti jaringan jalan, penggunaan lahan, dan titik lokasi aktivitas (POI), terhadap prediksi okupansi parkir. Random Forest dibandingkan dengan jaringan saraf feedforward. Hasil penelitian menunjukkan bahwa penambahan informasi geospasial dapat meningkatkan performa prediksi, dengan manfaat yang lebih besar pada Random Forest dalam eksperimen tersebut.
+
 Keenam artikel mendukung relevansi metode pada domain parkir, bukan bukti kinerja alat ESP32 yang dirancang. Peringkat model ditentukan berdasarkan eksperimen sendiri.
+
 Metode evaluasi
 Pembagian data 80:20 berdasarkan hari, tuning 5-fold dan evaluasi 10-fold walk-forward, accuracy, macro precision, macro recall, macro F1, ROC-AUC, confusion matrix, latensi inferensi (median tiga pengukuran rata-rata per prediksi), ukuran model pickle, waktu training, dan pengurangan fitur. Skor Edge AI utama: 60% macro F1 asli (tanpa min-max), 20% kecepatan dan 20% ukuran model (inverse log min-max). Formulasi sensitivitas memakai min-max F1 dengan koefisien sama; laporkan kedua peringkat, termasuk jika berbeda. Bobot bukan jaminan proporsi variasi peringkat. Ranking klasifikasi menggunakan macro F1 test secara deskriptif. Tuning tetap memakai akurasi CV untuk mengikuti notebook dosen; ini berbeda dari tujuan ranking macro F1 dan perlu disebutkan pada laporan. Baseline persistensi dilaporkan pada data test yang sama; interval bootstrap berpasangan 95% berdasarkan hari uji dilaporkan secara eksploratif (bukan bukti kesetaraan atau uji formal dengan koreksi majemuk). Audit cleaning dan sampling dicatat terpisah; KEBIJAKAN_OVER_CAPACITY default drop, alternatif clip untuk analisis sensitivitas yang direncanakan. Rekomendasi jumlah fitur menggunakan CV data latih dengan importance per fold; hasil test hanya deskriptif. Untuk sensor, target 30 sesi per kelas, holdout lintas sesi dan CV5 hanya pada sesi latih; metrik sesi dan pembacaan dilaporkan. Skor bersifat relatif; hasil Colab tidak menggantikan pengukuran perangkat.
 Batasan interpretasi dan tambahan audit
@@ -66,4 +72,4 @@ Cara menjalankan
 2. Rakit ESP32 sesuai rancangan dan jalankan CollectParking/CollectParking.ino untuk mengambil CSV sensor.
 3. Ubah JALANKAN_HARDWARE menjadi True, unggah CSV sensor, lalu simpan model.h ke folder SmartParkingDemo/.
 4. Upload SmartParkingDemo/SmartParkingDemo.ino ke ESP32 dan uji slot kosong/terisi. Isi hardware_test.csv dan aktifkan EVALUASI_HARDWARE untuk menghitung hasil aktual.
-Hasil eksperimen aktual ditambahkan setelah program dijalankan. Kode dan laporan yang dibantu AI perlu diperiksa, diuji, dan dicantumkan penggunaannya sesuai kebijakan mata kuliah.
+Hasil eksperimen aktual ditambahkan setelah program dijalankan.
